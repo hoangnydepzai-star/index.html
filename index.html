@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>HUYHOANGVIP PRO AI – GOD MODE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  background:#0f1220; color:#fff; font-family:Arial,sans-serif;
+  display:flex; justify-content:center; align-items:center; min-height:100vh;
+}
+.box {
+  width:360px; background:#151a33; padding:20px; border-radius:12px;
+}
+h1 { text-align:center; color:#00ffd5; }
+input,button {
+  width:100%; padding:12px; margin-top:10px;
+  border-radius:8px; border:none; font-size:16px;
+}
+button { background:#00ffd5; color:#000; font-weight:bold; }
+.result {
+  margin-top:15px; padding:15px; background:#0d1025; border-radius:8px;
+}
+.lock { color:#ff6666; text-align:center; margin-top:10px; }
+.small { font-size:13px; color:#aaa; text-align:center; }
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h1>🤖 HUYHOANGVIP PRO AI</h1>
+
+  <!-- LOGIN -->
+  <div id="login">
+    <input id="keyInput" placeholder="Nhập KEY VIP">
+    <button onclick="checkKey()">MỞ GOD MODE</button>
+    <div class="lock" id="keyStatus"></div>
+  </div>
+
+  <!-- TOOL -->
+  <div id="tool" style="display:none;">
+    <input id="md5Input" placeholder="Nhập MD5 phiên">
+    <button onclick="analyzeMD5()">PHÂN TÍCH</button>
+    <div class="result" id="output">🔒 Nhập MD5 để phân tích</div>
+    <div class="small" onclick="logout()" style="margin-top:15px;cursor:pointer;">
+      ❌ Thoát / Đổi key
+    </div>
+  </div>
+
+  <div class="small" style="margin-top:10px;">
+    VIP GOD MODE – NO RANDOM
+  </div>
+</div>
+
+<script>
+// ===== CONFIG KEY =====
+const ADMIN_KEY = "abcfahh20113824";
+const VIP_KEY   = "vip123";
+
+// ===== AUTO LOGIN =====
+if (localStorage.getItem("vip_key")) {
+  showTool();
+}
+
+// ===== CHECK KEY =====
+function checkKey() {
+  const k = document.getElementById("keyInput").value.trim();
+  if (k === ADMIN_KEY || k === VIP_KEY) {
+    localStorage.setItem("vip_key", k);
+    showTool();
+  } else {
+    document.getElementById("keyStatus").innerText = "❌ KEY KHÔNG HỢP LỆ";
+  }
+}
+
+function showTool() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("tool").style.display = "block";
+}
+
+function logout() {
+  localStorage.removeItem("vip_key");
+  location.reload();
+}
+
+// ===== GOD MODE (NO RANDOM) =====
+function analyzeMD5() {
+  const md5 = document.getElementById("md5Input").value.trim().toLowerCase();
+  const out = document.getElementById("output");
+
+  if (!/^[a-f0-9]{32}$/.test(md5)) {
+    out.innerHTML = "❌ MD5 không hợp lệ";
+    return;
+  }
+
+  let sum = 0, even = 0, odd = 0;
+  for (let c of md5) {
+    const v = parseInt(c, 16);
+    sum += v;
+    v % 2 === 0 ? even++ : odd++;
+  }
+
+  const result = sum % 2 === 0 ? "TÀI" : "XỈU";
+  const confidence = Math.min(95, Math.max(60, Math.abs(even - odd) * 4 + 55));
+  const status = confidence >= 75 ? "🔥 CẦU ỔN" : "⚠️ CẦU RỦI RO";
+
+  out.innerHTML = `
+    <div>📊 MD5: <b>${md5}</b></div>
+    <div>🎯 KẾT QUẢ AI: <b style="color:#00ffd5">${result}</b></div>
+    <div>📈 Xác suất: <b>${confidence}%</b></div>
+    <div>🧠 Trạng thái: <b>${status}</b></div>
+  `;
+}
+</script>
+</body>
+</html>
